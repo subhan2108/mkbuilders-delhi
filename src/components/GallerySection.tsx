@@ -1,20 +1,16 @@
 import { useEffect, useState } from 'react';
-import { Expand, Info, X } from 'lucide-react';
+import { Expand, Info, MessageCircle, X } from 'lucide-react';
 import {
   GALLERY_CATEGORIES,
   GALLERY_ITEMS,
+  getWhatsAppUrl,
   type GalleryCategory,
   type GalleryItem,
 } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { useReveal } from '../hooks/useReveal';
-import type { PageId } from '../utils/router';
 
-interface GallerySectionProps {
-  onNavigate: (page: PageId) => void;
-}
-
-export function GallerySection({ onNavigate }: GallerySectionProps) {
+export function GallerySection() {
   const [activeCategory, setActiveCategory] = useState<GalleryCategory>('All');
   const [lightboxItem, setLightboxItem] = useState<GalleryItem | null>(null);
   const { ref, visible } = useReveal<HTMLElement>();
@@ -176,16 +172,18 @@ export function GallerySection({ onNavigate }: GallerySectionProps) {
                 </h3>
                 <p className="mt-0.5 text-sm text-[#4B5563]">{lightboxItem.caption}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  setLightboxItem(null);
-                  onNavigate('contact');
-                }}
-                className="inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-sm bg-[#FFB000] px-5 py-2 text-sm font-bold text-[#062858] hover:bg-[#E59E00] transition-colors whitespace-nowrap cursor-pointer"
+              <a
+                href={getWhatsAppUrl(
+                  `Hello M A BUILDERS DELHI NV, I would like to contact you regarding ${lightboxItem.title} (${lightboxItem.category}).`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setLightboxItem(null)}
+                className="inline-flex min-h-[42px] shrink-0 items-center justify-center gap-2 rounded-sm bg-[#16A34A] px-5 py-2 text-sm font-bold text-white hover:bg-[#15803D] transition-colors whitespace-nowrap"
               >
-                Enquire Now
-              </button>
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>Contact Now</span>
+              </a>
             </div>
           </div>
         </div>

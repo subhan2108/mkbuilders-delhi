@@ -23,11 +23,18 @@ export function getWhatsAppUrl(message?: string): string {
 
 export const IMAGES = {
   heroResidential: '/src/assets/images/hero_residential_build_1797772155590.jpg',
+  residentialConstruction: '/src/assets/images/service_residential_construction.jpg',
   commercialShop: '/src/assets/images/service_commercial_shop_1797772156567.jpg',
+  commercialConstruction: '/src/assets/images/commercial-construction-in-delhi.avif',
   indoorRenovation: '/src/assets/images/service_indoor_renovation_1797772154772.jpg',
+  homeRenovation: '/src/assets/images/service_home_renovation.webp',
+  homeRenovationCard: '/src/assets/images/service_home_renovation.jpg',
   outdoorRenovation: '/src/assets/images/service_outdoor_renovation_1797772157038.jpg',
-  warehouseFloor: '/src/assets/images/service_warehouse_floor_1797772156558.jpg',
+  warehouseFloor: '/src/assets/images/service_warehouse_floor.webp',
   constructionMaterial: '/src/assets/images/construction_with_material_1797772160549.jpg',
+  materialSite: '/src/assets/images/material_construction_site.jpg',
+  multiStoreyBuild: '/src/assets/images/multi_storey_structural_build.jpg',
+  proprietor: '/src/assets/images/proprietor_maksood.jpg',
 } as const;
 
 import type { PageId } from '../utils/router';
@@ -57,8 +64,8 @@ export const SERVICES: ServiceItem[] = [
     title: 'Residential Construction',
     description:
       'Complete house construction services for your dream home, from foundation to finishing, with material.',
-    image: IMAGES.heroResidential,
-    alt: 'Representative modern residential house elevation built with concrete and stone',
+    image: IMAGES.residentialConstruction,
+    alt: 'Residential house construction facade with balconies, tiled elevation, and ground floor entrance by M A BUILDERS DELHI NV',
     icon: 'home',
   },
   {
@@ -67,8 +74,8 @@ export const SERVICES: ServiceItem[] = [
     title: 'Commercial Construction',
     description:
       'Construction services for shops, commercial properties and business spaces with a focus on quality and functionality.',
-    image: IMAGES.commercialShop,
-    alt: 'Representative modern commercial building and retail shop complex facade',
+    image: IMAGES.commercialConstruction,
+    alt: 'Commercial building construction in Delhi by M A BUILDERS DELHI NV',
     icon: 'store',
   },
   {
@@ -77,8 +84,8 @@ export const SERVICES: ServiceItem[] = [
     title: 'Indoor Renovation',
     description:
       'Transform your interiors with professional renovation services, improving the look, comfort and functionality of your space.',
-    image: IMAGES.indoorRenovation,
-    alt: 'Representative renovated residential living room with marble floor and wooden paneling',
+    image: IMAGES.homeRenovation,
+    alt: 'Before and after indoor renovation showing restored walls, ceiling, and wooden flooring',
     icon: 'interior',
   },
   {
@@ -97,19 +104,29 @@ export const SERVICES: ServiceItem[] = [
     title: 'Home Renovation',
     description:
       'Give your home a fresh new look with comprehensive renovation solutions tailored to your requirements.',
-    image: IMAGES.constructionMaterial,
-    alt: 'Representative multi-storey residential renovation and structural brickwork in progress',
+    image: IMAGES.homeRenovationCard,
+    alt: 'Home renovation in progress showing drywall preparation, ladder, paint roller, and wooden flooring',
     icon: 'renovation',
   },
   {
-    id: 'warehouse-floor-construction',
+    id: 'warehouse-construction',
     number: '06',
-    title: 'Warehouse & Floor Construction',
+    title: 'Warehouse Construction',
     description:
-      'Construction services for warehouses, godowns, additional floors and other building requirements.',
+      'Construction services for warehouses, godowns, and industrial storage spaces with strong structures and spacious layouts.',
     image: IMAGES.warehouseFloor,
-    alt: 'Representative commercial warehouse and godown building with concrete structure and wide bays',
+    alt: 'Spacious industrial warehouse and godown interior with steel roof structure and concrete flooring',
     icon: 'warehouse',
+  },
+  {
+    id: 'floor-construction',
+    number: '07',
+    title: 'Floor Construction',
+    description:
+      'Construction services for new and additional floors with solid RCC structural work, brickwork, and quality finishing.',
+    image: IMAGES.multiStoreyBuild,
+    alt: 'Multi-storey floor construction and structural RCC work by M A BUILDERS DELHI NV',
+    icon: 'exterior',
   },
 ];
 
@@ -198,10 +215,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'building-floor',
     category: 'Building & Floor Construction',
     title: 'Multi-Storey Floor & Structural Build',
-    caption: 'Sample architectural reference for RCC framing, masonry, and floor additions.',
-    image: IMAGES.constructionMaterial,
-    alt: 'Sample architectural visual of concrete columns, brick walls, and multi-storey floor construction',
-    objectPosition: 'center center',
+    caption: 'Multi-storey floor construction and structural RCC work.',
+    image: IMAGES.multiStoreyBuild,
+    alt: 'Multi-storey floor and structural building construction by M A BUILDERS DELHI NV',
+    objectPosition: 'center 55%',
   },
   {
     id: 'indoor-renovation',

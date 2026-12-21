@@ -1,5 +1,5 @@
 import { Building2, FileText, Layers, Award } from 'lucide-react';
-import { COMPANY, IMAGES } from '../data/siteData';
+import { IMAGES } from '../data/siteData';
 import { SafeImage } from './SafeImage';
 import { useReveal } from '../hooks/useReveal';
 
@@ -45,14 +45,6 @@ export function AboutSection() {
                 alt="Representative architectural photograph of a modern residential building exterior"
                 className="h-full w-full object-cover object-center"
               />
-              {/* Crisp Bottom Caption Strip inside image frame */}
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#041B3C]/95 via-[#041B3C]/75 to-transparent p-6 pt-16 text-white">
-                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFB000]">
-                  Proprietor
-                </p>
-                <p className="mt-1 font-display text-xl font-bold">{COMPANY.proprietor}</p>
-                <p className="mt-0.5 text-sm text-slate-200">{COMPANY.addressShort}</p>
-              </div>
             </div>
           </div>
 
@@ -89,6 +81,9 @@ export function AboutSection() {
               <p className="font-medium text-[#062858]">
                 All work is undertaken with agreement conditions for clear understanding
                 between the company and the client.
+              </p>
+              <p className="rounded-sm border-l-4 border-[#FFB000] bg-[#FFF8E6] px-4 py-3 text-sm font-semibold text-[#062858]">
+                Working Condition: We only work with material ready.
               </p>
             </div>
 

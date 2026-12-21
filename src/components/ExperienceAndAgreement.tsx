@@ -100,6 +100,9 @@ export function ExperienceAndAgreement({ onNavigate }: ExperienceAndAgreementPro
                   work is undertaken with agreement conditions so that project requirements
                   and mutually agreed terms are clearly understood.
                 </p>
+                <p className="mt-4 inline-block rounded-sm border-l-4 border-[#FFB000] bg-[#FFF8E6] px-4 py-2.5 text-sm font-semibold text-[#062858]">
+                  Working Condition: We only work with material ready.
+                </p>
               </div>
             </div>
           </div>

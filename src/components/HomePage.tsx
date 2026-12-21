@@ -1,5 +1,5 @@
-import { ArrowRight, Building2, FileCheck2, Layers, Award, Phone } from 'lucide-react';
-import { COMPANY, SERVICES } from '../data/siteData';
+import { ArrowRight, Building2, FileCheck2, Layers, Award, MessageCircle, Phone } from 'lucide-react';
+import { COMPANY, SERVICES, getWhatsAppUrl } from '../data/siteData';
 import type { PageId } from '../utils/router';
 import { HeroSection } from './HeroSection';
 import { WhyChooseUsSection } from './WhyChooseUsSection';
@@ -7,7 +7,6 @@ import { SafeImage } from './SafeImage';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
-  onSelectService: (serviceTitle: string) => void;
 }
 
 const HOME_PILLARS = [
@@ -33,13 +32,8 @@ const HOME_PILLARS = [
   },
 ] as const;
 
-export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
+export function HomePage({ onNavigate }: HomePageProps) {
   const featuredServices = SERVICES.slice(0, 3);
-
-  const handleQuote = (title: string) => {
-    onSelectService(title);
-    onNavigate('contact');
-  };
 
   return (
     <>
@@ -71,6 +65,14 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
               );
             })}
           </div>
+
+          <div className="mt-6 flex items-center gap-3 rounded-sm border-l-4 border-[#FFB000] bg-[#FFF8E6] px-5 py-3.5 text-sm text-[#062858]">
+            <Layers className="h-4 w-4 shrink-0 text-[#062858]" aria-hidden="true" />
+            <p>
+              <strong className="font-bold">Working Condition:</strong> We only work with
+              material ready.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -93,7 +95,7 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
               onClick={() => onNavigate('services')}
               className="inline-flex items-center gap-2 text-sm font-bold text-[#062858] hover:text-[#FFB000] transition-colors cursor-pointer whitespace-nowrap self-start sm:self-auto"
             >
-              <span>View All 6 Services</span>
+              <span>View All {SERVICES.length} Services</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
@@ -116,14 +118,17 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
                   <p className="mt-2 text-sm leading-relaxed text-[#4B5563] flex-1">
                     {service.description}
                   </p>
-                  <button
-                    type="button"
-                    onClick={() => handleQuote(service.title)}
-                    className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#F5F6F8] px-4 text-sm font-semibold text-[#062858] hover:bg-[#FFB000] transition-colors cursor-pointer"
+                  <a
+                    href={getWhatsAppUrl(
+                      `Hello ${COMPANY.name}, I would like to contact you regarding ${service.title}.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#F5F6F8] px-4 text-sm font-semibold text-[#062858] hover:bg-[#16A34A] hover:text-white transition-colors"
                   >
-                    <span>Get a Quote</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Contact Us</span>
+                  </a>
                 </div>
               </article>
             ))}
@@ -175,14 +180,15 @@ export function HomePage({ onNavigate, onSelectService }: HomePageProps) {
             </div>
 
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('contact')}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#FFB000] px-7 py-3 text-sm font-bold text-[#062858] hover:bg-[#E59E00] transition-colors whitespace-nowrap cursor-pointer"
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-[#16A34A] px-7 py-3 text-sm font-bold text-white hover:bg-[#15803D] transition-colors whitespace-nowrap"
               >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span>Contact Us</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              </a>
               <a
                 href={COMPANY.phoneHref}
                 className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-white/40 px-7 py-3 text-sm font-semibold text-white hover:bg-white hover:text-[#062858] transition-colors whitespace-nowrap tabular-nums"

@@ -5,7 +5,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  Send,
   User,
 } from 'lucide-react';
 import { COMPANY, SERVICES, getWhatsAppUrl } from '../data/siteData';
@@ -68,28 +67,30 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
     return next;
   };
 
+  const buildWhatsAppMessage = (formValues: FormValues) =>
+    [
+      `Hello ${COMPANY.name}, I would like to contact you regarding construction/renovation work.`,
+      `Full Name: ${formValues.fullName.trim()}`,
+      `Mobile Number: ${formValues.mobileNumber.trim()}`,
+      `Service Required: ${formValues.service}`,
+      `Project Location: ${formValues.location.trim()}`,
+      formValues.details.trim() ? `Project Details: ${formValues.details.trim()}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+  const enquiryWhatsAppMessage = buildWhatsAppMessage(values);
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validationErrors = validate();
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
-    // Backend integration point:
-    // Connect a real POST /api/enquiries endpoint here to store enquiries
-    // or deliver email/SMS notifications before removing the client-only notice below.
+    const whatsappUrl = getWhatsAppUrl(buildWhatsAppMessage(values));
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     setSubmitted(true);
   };
-
-  const enquiryWhatsAppMessage = [
-    'Hello M A BUILDERS DELHI NV, I would like to enquire about construction/renovation work.',
-    `Name: ${values.fullName.trim()}`,
-    `Mobile: ${values.mobileNumber.trim()}`,
-    `Service: ${values.service}`,
-    `Location: ${values.location.trim()}`,
-    values.details.trim() ? `Details: ${values.details.trim()}` : '',
-  ]
-    .filter(Boolean)
-    .join('\n');
 
   const inputClass = (hasError?: boolean) =>
     `w-full min-h-[46px] rounded-sm border bg-white px-4 py-2.5 text-sm text-[#0B1D36] placeholder:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 ${
@@ -242,16 +243,15 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                     />
                     <div>
                       <h4 className="text-lg font-bold text-[#062858]">
-                        Enquiry Details Ready
+                        Opening WhatsApp with Your Details
                       </h4>
                       <p className="mt-2 text-sm leading-relaxed text-[#374151]">
                         Thank you, <span className="font-semibold">{values.fullName}</span>.
-                        Your form details have been validated in your browser.
+                        Your form details are ready to send to {COMPANY.name} on WhatsApp.
                       </p>
                       <p className="mt-2 text-xs leading-relaxed text-[#4B5563]">
-                        Note: No email or database backend is connected to this form yet. To
-                        send your enquiry directly to {COMPANY.name}, tap WhatsApp or Call
-                        below.
+                        If WhatsApp did not open automatically, tap the button below to
+                        send your message or call us directly.
                       </p>
                     </div>
                   </div>
@@ -439,15 +439,15 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-[#FFB000] px-8 py-3 text-sm font-bold text-[#062858] hover:bg-[#E59E00] transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#062858] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-2 rounded-sm bg-[#16A34A] px-8 py-3 text-sm font-bold text-white hover:bg-[#15803D] transition-colors cursor-pointer whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-[#062858] focus-visible:ring-offset-2"
                   >
-                    <Send className="h-4 w-4" aria-hidden="true" />
-                    <span>Submit Enquiry</span>
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <span>Contact Now on WhatsApp</span>
                   </button>
 
                   <p className="text-xs leading-relaxed text-[#6B7280]">
-                    After validating your enquiry details, you will be given direct WhatsApp
-                    and phone options to connect with {COMPANY.name}.
+                    Submitting opens WhatsApp with all your entered details pre-filled and
+                    ready to send to {COMPANY.name} ({COMPANY.phoneDisplay}).
                   </p>
                 </form>
               )}

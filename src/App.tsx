@@ -60,9 +60,7 @@ export default function App() {
       <Header activePage={activePage} onNavigate={navigate} />
 
       <main className="flex-1">
-        {activePage === 'home' && (
-          <HomePage onNavigate={navigate} onSelectService={setSelectedService} />
-        )}
+        {activePage === 'home' && <HomePage onNavigate={navigate} />}
 
         {activePage === 'about' && (
           <>
@@ -87,10 +85,7 @@ export default function App() {
               breadcrumbLabel="Services"
               onNavigate={navigate}
             />
-            <ServicesSection
-              onSelectService={setSelectedService}
-              onNavigate={navigate}
-            />
+            <ServicesSection />
             <MaterialSection
               onDiscussProject={() => setSelectedService('Construction With Material')}
               onNavigate={navigate}
@@ -106,7 +101,7 @@ export default function App() {
               breadcrumbLabel="Our Work"
               onNavigate={navigate}
             />
-            <GallerySection onNavigate={navigate} />
+            <GallerySection />
           </>
         )}
 

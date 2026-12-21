@@ -72,23 +72,29 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </p>
 
           {/* Highlighted Core Commitments */}
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-0 border-y border-white/35 py-4 max-w-2xl drop-shadow-[0_1px_4px_rgba(4,27,60,0.65)]">
-            <div className="flex items-center gap-2 sm:pr-4">
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 border-y border-white/35 py-4 max-w-2xl drop-shadow-[0_1px_4px_rgba(4,27,60,0.65)]">
+            <div className="flex items-center gap-2">
               <Check className="h-4 w-4 text-[#FFB000] shrink-0" aria-hidden="true" />
               <span className="text-sm font-semibold text-white tabular-nums">
                 20 Years of Experience
               </span>
             </div>
-            <div className="flex items-center gap-2 sm:border-l sm:border-white/35 sm:px-4">
+            <div className="flex items-center gap-2">
               <Check className="h-4 w-4 text-[#FFB000] shrink-0" aria-hidden="true" />
               <span className="text-sm font-semibold text-white">
                 Construction With Material
               </span>
             </div>
-            <div className="flex items-center gap-2 sm:border-l sm:border-white/35 sm:pl-4">
+            <div className="flex items-center gap-2">
               <Check className="h-4 w-4 text-[#FFB000] shrink-0" aria-hidden="true" />
               <span className="text-sm font-semibold text-white">
                 Work With Agreement
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="h-4 w-4 text-[#FFB000] shrink-0" aria-hidden="true" />
+              <span className="text-sm font-semibold text-[#FFB000]">
+                We Only Work With Material Ready
               </span>
             </div>
           </div>

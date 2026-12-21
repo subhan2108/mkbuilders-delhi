@@ -1,6 +1,7 @@
-import { MapPin, MessageCircle, Phone, UserCheck } from 'lucide-react';
-import { COMPANY, getWhatsAppUrl } from '../data/siteData';
+import { MessageCircle, Phone, UserCheck } from 'lucide-react';
+import { COMPANY, IMAGES, getWhatsAppUrl } from '../data/siteData';
 import { useReveal } from '../hooks/useReveal';
+import { SafeImage } from './SafeImage';
 
 export function ProprietorSection() {
   const { ref, visible } = useReveal<HTMLElement>();
@@ -15,42 +16,30 @@ export function ProprietorSection() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          {/* Proprietor Identity Card (uses original logo on clean white frame—no fabricated headshot) */}
+          {/* Proprietor Identity Card */}
           <div className="lg:col-span-4">
-            <div className="rounded-sm bg-white p-7 sm:p-8 text-[#062858] shadow-md border-t-4 border-[#FFB000]">
-              <div className="flex items-center justify-center pb-6 border-b border-slate-200">
-                <img
-                  src={COMPANY.logo}
-                  alt={COMPANY.name}
-                  className="h-16 w-auto object-contain"
+            <div className="overflow-hidden rounded-sm bg-white text-[#062858] shadow-md border-t-4 border-[#FFB000]">
+              <div className="w-full aspect-[4/3] overflow-hidden bg-slate-100">
+                <SafeImage
+                  src={IMAGES.proprietor}
+                  alt={`${COMPANY.proprietor}, Proprietor of ${COMPANY.name}`}
+                  className="h-full w-full object-cover"
+                  objectPosition="52% 20%"
+                  loading="eager"
                 />
               </div>
 
-              <div className="mt-6 text-center">
-                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#062858]/70">
-                  Proprietor
-                </p>
-                <h3 className="mt-1 font-display text-2xl font-bold text-[#062858]">
-                  {COMPANY.proprietor}
-                </h3>
-                <p className="mt-1 text-sm font-medium text-[#4B5563]">
-                  20 Years of Experience
-                </p>
-              </div>
-
-              <div className="mt-6 pt-5 border-t border-slate-200 space-y-2.5 text-sm text-[#374151]">
-                <div className="flex items-center justify-center gap-2">
-                  <MapPin className="h-4 w-4 text-[#062858] shrink-0" aria-hidden="true" />
-                  <span className="text-center">{COMPANY.addressShort}</span>
-                </div>
-                <div className="flex items-center justify-center gap-2">
-                  <Phone className="h-4 w-4 text-[#062858] shrink-0" aria-hidden="true" />
-                  <a
-                    href={COMPANY.phoneHref}
-                    className="font-bold text-[#062858] hover:text-[#FFB000] transition-colors tabular-nums"
-                  >
-                    {COMPANY.phoneDisplay}
-                  </a>
+              <div className="p-6 sm:p-7">
+                <div className="text-center">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#062858]/70">
+                    Proprietor
+                  </p>
+                  <h3 className="mt-1 font-display text-2xl font-bold text-[#062858]">
+                    {COMPANY.proprietor}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-[#4B5563]">
+                    20 Years of Experience
+                  </p>
                 </div>
               </div>
             </div>

@@ -30,10 +30,7 @@ export function MaterialSection({ onDiscussProject, onNavigate }: MaterialSectio
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-stretch">
           {/* Content Column */}
           <div className="lg:col-span-6 flex flex-col justify-center">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#FFB000]">
-              Turnkey Convenience
-            </p>
-            <div className="mt-2 h-[3px] w-14 bg-[#FFB000]" aria-hidden="true" />
+            <div className="h-[3px] w-14 bg-[#FFB000]" aria-hidden="true" />
 
             <h2 className="mt-5 text-3xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
               Complete Construction With Material
@@ -88,9 +85,10 @@ export function MaterialSection({ onDiscussProject, onNavigate }: MaterialSectio
           <div className="lg:col-span-6 flex flex-col">
             <div className="relative h-full min-h-[320px] sm:min-h-[420px] overflow-hidden rounded-sm border border-white/15">
               <SafeImage
-                src={IMAGES.constructionMaterial}
-                alt="Orderly multi-storey RCC construction site with brick masonry and structural materials"
-                className="h-full w-full object-cover object-center"
+                src={IMAGES.materialSite}
+                alt="Multi-storey brick and RCC building construction with material by M A BUILDERS DELHI NV"
+                objectPosition="center 45%"
+                className="h-full w-full object-cover"
               />
             </div>
           </div>
