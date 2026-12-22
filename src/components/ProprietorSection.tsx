@@ -66,7 +66,7 @@ export function ProprietorSection() {
               <p>
                 With a focus on straightforward communication and quality workmanship, he
                 oversees building projects covering houses (makaan), shops (dukaan),
-                floors, kothis, warehouses (godown), and complete indoor and outdoor
+                floors, kothis, factories, and complete indoor and outdoor
                 renovations—available with material for client convenience.
               </p>
               <p>

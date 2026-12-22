@@ -12,7 +12,7 @@ const ABOUT_HIGHLIGHTS = [
   {
     icon: Building2,
     title: 'Residential & Commercial Construction',
-    subtitle: 'Houses, kothis, shops, floors & warehouses',
+    subtitle: 'Houses, kothis, shops, floors & factories',
   },
   {
     icon: Layers,
@@ -70,7 +70,7 @@ export function AboutSection() {
                 and commercial properties.
               </p>
               <p>
-                From building houses, shops, floors, kothis and warehouses to indoor and
+                From building houses, shops, floors, kothis and factories to indoor and
                 outdoor renovation, we focus on quality workmanship, professional service
                 and customer satisfaction.
               </p>

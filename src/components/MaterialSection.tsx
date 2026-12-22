@@ -37,7 +37,7 @@ export function MaterialSection({ onDiscussProject, onNavigate }: MaterialSectio
             </h2>
 
             <p className="mt-5 text-base sm:text-lg leading-relaxed text-slate-200 max-w-xl">
-              Planning to build your house, shop, kothi, floor or warehouse? M A BUILDERS
+              Planning to build your house, shop, kothi, floor or factory? M A BUILDERS
               DELHI NV provides construction services with material to help make your
               building project easier and more convenient.
             </p>

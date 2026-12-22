@@ -62,8 +62,8 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
           </h1>
 
           <p className="mt-5 max-w-xl text-lg sm:text-xl font-semibold leading-snug text-[#FFB000] drop-shadow-[0_1px_6px_rgba(4,27,60,0.8)]">
-            For building houses, shops, floors, kothis, and warehouses — complete
-            construction with material.
+            For building houses, shops, floors, kothis, and factories — complete
+            construction with material Per Square-Fit Rate.
           </p>
 
           <p className="mt-3 max-w-xl text-sm sm:text-base leading-relaxed text-white/95 drop-shadow-[0_1px_6px_rgba(4,27,60,0.75)]">

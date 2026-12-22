@@ -118,7 +118,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
           </h2>
           <p className="mt-3 text-base leading-relaxed text-[#4B5563]">
             Speak directly with {COMPANY.proprietor} to discuss your house, shop, kothi,
-            floor, warehouse, or renovation requirement.
+            floor, factory, or renovation requirement.
           </p>
         </div>
 
@@ -432,7 +432,7 @@ export function ContactSection({ selectedService }: ContactSectionProps) {
                       rows={4}
                       value={values.details}
                       onChange={(e) => setValues((v) => ({ ...v, details: e.target.value }))}
-                      placeholder="Briefly share your plot/property type (house, shop, kothi, floor, warehouse) or renovation requirement."
+                      placeholder="Briefly share your plot/property type (house, shop, kothi, floor, factory) or renovation requirement."
                       className="w-full rounded-sm border border-slate-300 bg-white px-4 py-3 text-sm text-[#0B1D36] placeholder:text-slate-400 transition-colors focus:border-[#062858] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#062858]"
                     />
                   </div>

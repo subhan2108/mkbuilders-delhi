@@ -10,6 +10,7 @@ import { PageBanner } from './components/PageBanner';
 import { AboutSection } from './components/AboutSection';
 import { ProprietorSection } from './components/ProprietorSection';
 import { ServicesSection } from './components/ServicesSection';
+import { ServiceDetailPage } from './components/ServiceDetailPage';
 import { MaterialSection } from './components/MaterialSection';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection';
 import { GallerySection } from './components/GallerySection';
@@ -17,24 +18,43 @@ import { ExperienceAndAgreement } from './components/ExperienceAndAgreement';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { WhatsAppButton } from './components/WhatsAppButton';
+import { SERVICES } from './data/siteData';
 import {
   PAGE_ROUTES,
   PAGE_TITLES,
-  parseHashToPage,
+  getServiceRoute,
+  parseHashToRoute,
   type PageId,
+  type RouteState,
 } from './utils/router';
 
 export default function App() {
-  const [activePage, setActivePage] = useState<PageId>(() =>
-    typeof window !== 'undefined' ? parseHashToPage(window.location.hash) : 'home'
+  const [route, setRoute] = useState<RouteState>(() =>
+    typeof window !== 'undefined' ? parseHashToRoute(window.location.hash) : { page: 'home' }
   );
   const [selectedService, setSelectedService] = useState<string>(
     'Residential Construction'
   );
 
+  const activePage = route.page;
+  const activeServiceItem =
+    activePage === 'service-detail' && route.serviceId
+      ? SERVICES.find((s) => s.id === route.serviceId)
+      : undefined;
+
   const navigate = useCallback((page: PageId) => {
-    setActivePage(page);
+    if (page === 'service-detail') return;
+    setRoute({ page });
     const nextHash = PAGE_ROUTES[page];
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const openService = useCallback((serviceId: string) => {
+    setRoute({ page: 'service-detail', serviceId });
+    const nextHash = getServiceRoute(serviceId);
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     }
@@ -43,8 +63,7 @@ export default function App() {
 
   useEffect(() => {
     const onHashChange = () => {
-      const next = parseHashToPage(window.location.hash);
-      setActivePage(next);
+      setRoute(parseHashToRoute(window.location.hash));
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -52,15 +71,26 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.title = PAGE_TITLES[activePage];
-  }, [activePage]);
+    if (activePage === 'service-detail' && activeServiceItem) {
+      document.title = `${activeServiceItem.title} | M A Builders Delhi NV`;
+    } else if (activePage === 'service-detail') {
+      document.title = PAGE_TITLES.services;
+    } else {
+      document.title = PAGE_TITLES[activePage];
+    }
+  }, [activePage, activeServiceItem]);
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#0B1D36]">
-      <Header activePage={activePage} onNavigate={navigate} />
+      <Header
+        activePage={activePage === 'service-detail' ? 'services' : activePage}
+        onNavigate={navigate}
+      />
 
       <main className="flex-1">
-        {activePage === 'home' && <HomePage onNavigate={navigate} />}
+        {activePage === 'home' && (
+          <HomePage onNavigate={navigate} onOpenService={openService} />
+        )}
 
         {activePage === 'about' && (
           <>
@@ -81,11 +111,11 @@ export default function App() {
           <>
             <PageBanner
               title="Our Services"
-              subtitle="Comprehensive construction and renovation services for houses, shops, kothis, floors, and warehouses."
+              subtitle="Comprehensive construction and renovation services for houses, shops, kothis, floors, and factories."
               breadcrumbLabel="Services"
               onNavigate={navigate}
             />
-            <ServicesSection />
+            <ServicesSection onOpenService={openService} />
             <MaterialSection
               onDiscussProject={() => setSelectedService('Construction With Material')}
               onNavigate={navigate}
@@ -93,11 +123,34 @@ export default function App() {
           </>
         )}
 
+        {activePage === 'service-detail' &&
+          (activeServiceItem ? (
+            <ServiceDetailPage
+              service={activeServiceItem}
+              onNavigate={navigate}
+              onOpenService={openService}
+            />
+          ) : (
+            <>
+              <PageBanner
+                title="Our Services"
+                subtitle="Comprehensive construction and renovation services for houses, shops, kothis, floors, and factories."
+                breadcrumbLabel="Services"
+                onNavigate={navigate}
+              />
+              <ServicesSection onOpenService={openService} />
+              <MaterialSection
+                onDiscussProject={() => setSelectedService('Construction With Material')}
+                onNavigate={navigate}
+              />
+            </>
+          ))}
+
         {activePage === 'our-work' && (
           <>
             <PageBanner
               title="Our Work"
-              subtitle="Representative architectural visuals showcasing the residential, commercial, renovation, and warehouse categories we handle."
+              subtitle="Representative architectural visuals showcasing the residential, commercial, renovation, and factory categories we handle."
               breadcrumbLabel="Our Work"
               onNavigate={navigate}
             />

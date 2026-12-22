@@ -35,9 +35,8 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 border-b ${
-        scrolled ? 'border-slate-200 shadow-sm' : 'border-slate-100'
-      }`}
+      className={`sticky top-0 z-50 w-full bg-white transition-shadow duration-200 border-b ${scrolled ? 'border-slate-200 shadow-sm' : 'border-slate-100'
+        }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 md:h-[76px] items-center justify-between gap-4 lg:gap-8">
@@ -68,11 +67,10 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
                   type="button"
                   onClick={() => handleLinkClick(link.page)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#FFB000] after:transition-all after:duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000] rounded-sm ${
-                    isActive
-                      ? 'text-[#062858] font-bold after:w-full'
-                      : 'text-[#062858]/80 hover:text-[#062858] after:w-0 hover:after:w-full'
-                  }`}
+                  className={`relative py-1 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer after:absolute after:bottom-0 after:left-0 after:h-[2px] after:bg-[#FFB000] after:transition-all after:duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FFB000] rounded-sm ${isActive
+                    ? 'text-[#062858] font-bold after:w-full'
+                    : 'text-[#062858]/80 hover:text-[#062858] after:w-0 hover:after:w-full'
+                    }`}
                 >
                   {link.label}
                 </button>
@@ -122,11 +120,10 @@ export function Header({ activePage, onNavigate }: HeaderProps) {
                   type="button"
                   onClick={() => handleLinkClick(link.page)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`flex items-center justify-between min-h-[46px] px-3 text-left text-base border-b border-slate-100 last:border-b-0 transition-colors cursor-pointer ${
-                    isActive
-                      ? 'bg-[#F5F6F8] font-bold text-[#062858]'
-                      : 'font-medium text-[#062858] hover:bg-[#F5F6F8]'
-                  }`}
+                  className={`flex items-center justify-between min-h-[46px] px-3 text-left text-base border-b border-slate-100 last:border-b-0 transition-colors cursor-pointer ${isActive
+                    ? 'bg-[#F5F6F8] font-bold text-[#062858]'
+                    : 'font-medium text-[#062858] hover:bg-[#F5F6F8]'
+                    }`}
                 >
                   <span>{link.label}</span>
                   {isActive && (

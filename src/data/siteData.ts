@@ -47,14 +47,23 @@ export const NAV_LINKS: { label: string; href: string; page: PageId }[] = [
   { label: 'Contact Us', href: '#/contact', page: 'contact' },
 ];
 
+export interface ServicePhoto {
+  src: string;
+  label: string;
+  alt: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
   title: string;
   description: string;
+  overview: string;
+  highlights: string[];
   image: string;
   alt: string;
   icon: 'home' | 'store' | 'interior' | 'exterior' | 'renovation' | 'warehouse';
+  gallery: ServicePhoto[];
 }
 
 export const SERVICES: ServiceItem[] = [
@@ -64,9 +73,29 @@ export const SERVICES: ServiceItem[] = [
     title: 'Residential Construction',
     description:
       'Complete house construction services for your dream home, from foundation to finishing, with material.',
-    image: IMAGES.residentialConstruction,
-    alt: 'Residential house construction facade with balconies, tiled elevation, and ground floor entrance by M A BUILDERS DELHI NV',
+    overview:
+      'We construct durable residential houses (makaan) and kothis in Delhi with complete supervision from layout and foundation through RCC framing, brickwork, plastering, and final finishing. Every residential project is carried out under clear agreement conditions with material ready.',
+    highlights: [
+      'Complete foundation, RCC columns, beams, and slab work',
+      'Quality brickwork, plastering, plumbing, and electrical coordination',
+      'Front elevation, balconies, doors, windows, and finishing work',
+      'Direct supervision by Mr. Maksood with material ready',
+    ],
+    image: '/src/assets/images/services/residential-construction-1.jpg',
+    alt: 'Multi-storey residential house under construction by M A BUILDERS DELHI NV',
     icon: 'home',
+    gallery: [
+      {
+        src: '/src/assets/images/services/residential-construction-1.jpg',
+        label: 'Residential Construction – Part 1',
+        alt: 'Multi-storey residential house brickwork and RCC slab work by M A BUILDERS DELHI NV',
+      },
+      {
+        src: IMAGES.residentialConstruction,
+        label: 'Residential Construction – Part 2',
+        alt: 'Residential house front elevation with tiled balconies and ground floor gate',
+      },
+    ],
   },
   {
     id: 'commercial-construction',
@@ -74,59 +103,159 @@ export const SERVICES: ServiceItem[] = [
     title: 'Commercial Construction',
     description:
       'Construction services for shops, commercial properties and business spaces with a focus on quality and functionality.',
-    image: IMAGES.commercialConstruction,
-    alt: 'Commercial building construction in Delhi by M A BUILDERS DELHI NV',
+    overview:
+      'From ground-floor retail shops (dukaan) to multi-storey commercial buildings, we build practical, long-lasting business spaces designed for daily operations and strong structural reliability across Nihal Vihar, Nangloi, and Delhi.',
+    highlights: [
+      'Shops, showrooms, offices, and mixed-use commercial builds',
+      'Heavy-duty shutter openings, flooring, and strong structural framing',
+      'Functional multi-floor layouts tailored to your business needs',
+      'Agreement-based execution with material ready',
+    ],
+    image: '/src/assets/images/services/commercial-construction-1.jpg',
+    alt: 'Commercial multi-storey shop and building construction in Delhi by M A BUILDERS DELHI NV',
     icon: 'store',
+    gallery: [
+      {
+        src: '/src/assets/images/services/commercial-construction-1.jpg',
+        label: 'Commercial Construction – Part 1',
+        alt: 'Commercial building with ground floor shutter shop and upper floors in Nihal Vihar, Delhi',
+      },
+    ],
   },
   {
-    id: 'indoor-renovation',
+    id: 'complete-renovation',
     number: '03',
-    title: 'Indoor Renovation',
+    title: 'Complete Renovation',
     description:
-      'Transform your interiors with professional renovation services, improving the look, comfort and functionality of your space.',
-    image: IMAGES.homeRenovation,
-    alt: 'Before and after indoor renovation showing restored walls, ceiling, and wooden flooring',
-    icon: 'interior',
-  },
-  {
-    id: 'outdoor-renovation',
-    number: '04',
-    title: 'Outdoor Renovation',
-    description:
-      "Upgrade your property's exterior with professional outdoor renovation and improvement services.",
-    image: IMAGES.outdoorRenovation,
-    alt: 'Representative residential exterior renovation featuring boundary wall, gate, and facade lighting',
+      'Upgrade your property inside and out with complete renovation and improvement services tailored to your requirements.',
+    overview:
+      'Transform older properties into modern, well-finished spaces with our end-to-end renovation service. We handle structural repairs, brickwork modifications, exterior facade upgrades, stone cladding, railings, gates, and interior finishing.',
+    highlights: [
+      'Full front elevation makeover, cladding, paint, and lighting',
+      'Structural repair, plastering, window framing, and balcony work',
+      'Interior flooring, wall finishing, and modern gate installation',
+      'Clear project terms under agreement with material ready',
+    ],
+    image: '/src/assets/images/services/complete-renovation-1.jpg',
+    alt: 'Completed modern residential facade renovation with dark gate and lighting by M A BUILDERS DELHI NV',
     icon: 'exterior',
+    gallery: [
+      {
+        src: '/src/assets/images/services/complete-renovation-1.jpg',
+        label: 'Complete Renovation – Part 1',
+        alt: 'Finished modern multi-storey home exterior renovation with stone cladding, railings, and main gate',
+      },
+      {
+        src: '/src/assets/images/services/complete-renovation-2.jpg',
+        label: 'Complete Renovation – Part 2',
+        alt: 'Scaffolding erected for exterior plastering and facade renovation work',
+      },
+      {
+        src: '/src/assets/images/services/complete-renovation-3.jpg',
+        label: 'Complete Renovation – Part 3',
+        alt: 'Multi-storey brickwork, window frames, and balcony structural renovation',
+      },
+      {
+        src: '/src/assets/images/services/complete-renovation-4.jpg',
+        label: 'Complete Renovation – Part 4',
+        alt: 'Upper floor brick masonry and slab shuttering support during complete renovation',
+      },
+    ],
   },
   {
-    id: 'home-renovation',
-    number: '05',
-    title: 'Home Renovation',
+    id: 'home-rebuild',
+    number: '04',
+    title: 'Home Rebuild',
     description:
-      'Give your home a fresh new look with comprehensive renovation solutions tailored to your requirements.',
-    image: IMAGES.homeRenovationCard,
-    alt: 'Home renovation in progress showing drywall preparation, ladder, paint roller, and wooden flooring',
+      'Give your home a fresh new look with comprehensive rebuild solutions tailored to your requirements.',
+    overview:
+      'When your existing plot or older structure needs a fresh start, we manage complete home rebuilding—from foundation footings and steel reinforcement cages to full brickwork, staircase construction, and floor-by-floor completion.',
+    highlights: [
+      'Plot preparation, foundation footing, and steel column erection',
+      'Ground-to-top masonry, staircase building, and door framing',
+      'Strong RCC structural alignment inspected at every stage',
+      'Complete rebuild work with material ready under agreement',
+    ],
+    image: '/src/assets/images/services/home-rebuild-1.jpg',
+    alt: 'Home rebuild foundation and RCC column steel work by M A BUILDERS DELHI NV',
     icon: 'renovation',
+    gallery: [
+      {
+        src: '/src/assets/images/services/home-rebuild-1.jpg',
+        label: 'Home Rebuild – Part 1',
+        alt: 'Foundation excavation, brick footing, and vertical RCC column reinforcement bars',
+      },
+      {
+        src: '/src/assets/images/services/home-rebuild-2.jpg',
+        label: 'Home Rebuild – Part 2',
+        alt: 'First floor brick wall masonry, staircase structure, and door frame installation',
+      },
+      {
+        src: '/src/assets/images/services/home-rebuild-3.jpg',
+        label: 'Home Rebuild – Part 3',
+        alt: 'Plot preparation with vertical steel column cages and side brick walls',
+      },
+      {
+        src: '/src/assets/images/services/home-rebuild-4.jpg',
+        label: 'Home Rebuild – Part 4',
+        alt: 'On-site supervision of column reinforcement alignment during home rebuild',
+      },
+      {
+        src: '/src/assets/images/services/home-rebuild-5.jpg',
+        label: 'Home Rebuild – Part 5',
+        alt: 'Inspection of RCC steel column structure and plot foundation during rebuild',
+      },
+    ],
   },
   {
-    id: 'warehouse-construction',
-    number: '06',
-    title: 'Warehouse Construction',
+    id: 'factory-construction',
+    number: '05',
+    title: 'Factory Construction',
     description:
-      'Construction services for warehouses, godowns, and industrial storage spaces with strong structures and spacious layouts.',
-    image: IMAGES.warehouseFloor,
-    alt: 'Spacious industrial warehouse and godown interior with steel roof structure and concrete flooring',
+      'Construction services for factories, godowns, and industrial spaces with strong structures and spacious layouts.',
+    overview:
+      'We construct spacious, sturdy factories and industrial facilities built to handle heavy loads, wide bays, and easy movement. Every build focuses on solid foundations, durable flooring, and reliable structural strength.',
+    highlights: [
+      'Wide-bay layouts for factory, manufacturing, and industrial use',
+      'Heavy-duty concrete flooring and strong structural columns',
+      'Loading entrances, rolling shutters, and high-clearance roofing',
+      'Delivered under clear agreement conditions with material ready',
+    ],
+    image: '/src/assets/images/services/factory-construction-1.jpg',
+    alt: 'Multi-storey industrial factory building with rolling shutters constructed by M A BUILDERS DELHI NV',
     icon: 'warehouse',
+    gallery: [
+      {
+        src: '/src/assets/images/services/factory-construction-1.jpg',
+        label: 'Factory Construction – Part 1',
+        alt: 'Multi-storey industrial factory building with rolling shutters and loading platform in Delhi',
+      },
+    ],
   },
   {
     id: 'floor-construction',
-    number: '07',
+    number: '06',
     title: 'Floor Construction',
     description:
       'Construction services for new and additional floors with solid RCC structural work, brickwork, and quality finishing.',
+    overview:
+      'Need to add an extra floor or construct multiple floors on your building? We specialize in new and additional floor construction with proper structural integration, neat brickwork, balcony slabs, and complete finishing.',
+    highlights: [
+      'New multi-storey floors and upper-floor extensions',
+      'Reinforced RCC slab casting, beams, and column extensions',
+      'Balanced brickwork, windows, balconies, and exterior plaster',
+      'Experienced execution with material ready under agreement',
+    ],
     image: IMAGES.multiStoreyBuild,
     alt: 'Multi-storey floor construction and structural RCC work by M A BUILDERS DELHI NV',
     icon: 'exterior',
+    gallery: [
+      {
+        src: IMAGES.multiStoreyBuild,
+        label: 'Floor Construction – Part 1',
+        alt: 'Multi-storey floor construction and structural RCC work by M A BUILDERS DELHI NV',
+      },
+    ],
   },
 ];
 
@@ -152,7 +281,7 @@ export const WHY_CHOOSE_US = [
   {
     title: 'Residential & Commercial Projects',
     description:
-      'Experience handling houses (makaan), kothis, shops (dukaan), floors, and warehouses (godown).',
+      'Experience handling houses (makaan), kothis, shops (dukaan), floors, and factories.',
     icon: 'building',
   },
   {
@@ -174,10 +303,9 @@ export const GALLERY_CATEGORIES = [
   'House Construction',
   'Shop Construction',
   'Building & Floor Construction',
-  'Indoor Renovation',
-  'Outdoor Renovation',
+  'Complete Renovation',
   'Commercial Construction',
-  'Warehouse Construction',
+  'Factory Construction',
 ] as const;
 
 export type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
@@ -221,21 +349,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     objectPosition: 'center 55%',
   },
   {
-    id: 'indoor-renovation',
-    category: 'Indoor Renovation',
-    title: 'Contemporary Living Interior',
-    caption: 'Sample architectural reference for flooring, ceiling, and wall paneling upgrades.',
-    image: IMAGES.indoorRenovation,
-    alt: 'Sample architectural visual of indoor living room renovation with marble floors and cove lighting',
-    objectPosition: 'center center',
-  },
-  {
-    id: 'outdoor-renovation',
-    category: 'Outdoor Renovation',
+    id: 'complete-renovation',
+    category: 'Complete Renovation',
     title: 'Exterior Facade, Gate & Boundary',
-    caption: 'Sample architectural reference for front elevation, boundary wall, and courtyard updates.',
+    caption: 'Sample architectural reference for complete renovation, boundary wall, and courtyard updates.',
     image: IMAGES.outdoorRenovation,
-    alt: 'Sample architectural visual of residential outdoor renovation and paved driveway',
+    alt: 'Sample architectural visual of residential complete renovation and paved driveway',
     objectPosition: 'center center',
   },
   {
@@ -248,12 +367,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     objectPosition: 'right top',
   },
   {
-    id: 'warehouse-construction',
-    category: 'Warehouse Construction',
-    title: 'Industrial Warehouse & Godown',
-    caption: 'Sample architectural reference for concrete godown and wide-bay storage buildings.',
-    image: IMAGES.warehouseFloor,
-    alt: 'Sample architectural visual of a modern warehouse and godown facility with loading bays',
+    id: 'factory-construction',
+    category: 'Factory Construction',
+    title: 'Industrial Factory & Storage Build',
+    caption: 'Multi-storey factory building with rolling shutters and loading platform.',
+    image: '/src/assets/images/services/factory-construction-1.jpg',
+    alt: 'Multi-storey industrial factory building constructed by M A BUILDERS DELHI NV',
     objectPosition: 'center center',
   },
 ];
@@ -263,5 +382,5 @@ export const PROPERTY_TYPES = [
   { name: 'Shops', localTerm: 'Dukaan' },
   { name: 'Floors', localTerm: 'Additional & New Floors' },
   { name: 'Kothis', localTerm: 'Independent Villas' },
-  { name: 'Warehouses', localTerm: 'Godown' },
+  { name: 'Factories', localTerm: 'Industrial & Storage' },
 ] as const;

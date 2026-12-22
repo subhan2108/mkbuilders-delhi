@@ -7,6 +7,7 @@ import { SafeImage } from './SafeImage';
 
 interface HomePageProps {
   onNavigate: (page: PageId) => void;
+  onOpenService: (serviceId: string) => void;
 }
 
 const HOME_PILLARS = [
@@ -23,7 +24,7 @@ const HOME_PILLARS = [
   {
     icon: Building2,
     title: 'All Property Types',
-    text: 'Houses, shops, kothis, floors & warehouses.',
+    text: 'Houses, shops, kothis, floors & factories.',
   },
   {
     icon: FileCheck2,
@@ -32,7 +33,7 @@ const HOME_PILLARS = [
   },
 ] as const;
 
-export function HomePage({ onNavigate }: HomePageProps) {
+export function HomePage({ onNavigate, onOpenService }: HomePageProps) {
   const featuredServices = SERVICES.slice(0, 3);
 
   return (
@@ -106,29 +107,52 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 key={service.id}
                 className="group flex flex-col overflow-hidden rounded-sm bg-white border border-slate-200 transition-all duration-200 hover:-translate-y-1 hover:shadow-md"
               >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-[#062858]">
+                <button
+                  type="button"
+                  onClick={() => onOpenService(service.id)}
+                  aria-label={`View ${service.title} photos`}
+                  className="aspect-[4/3] w-full overflow-hidden bg-[#062858] cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FFB000]"
+                >
                   <SafeImage
                     src={service.image}
                     alt={service.alt}
                     className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
-                </div>
+                </button>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="text-lg font-bold text-[#062858]">{service.title}</h3>
+                  <button
+                    type="button"
+                    onClick={() => onOpenService(service.id)}
+                    className="text-left cursor-pointer focus:outline-none focus-visible:underline"
+                  >
+                    <h3 className="text-lg font-bold text-[#062858] group-hover:text-[#0B408F] transition-colors">
+                      {service.title}
+                    </h3>
+                  </button>
                   <p className="mt-2 text-sm leading-relaxed text-[#4B5563] flex-1">
                     {service.description}
                   </p>
-                  <a
-                    href={getWhatsAppUrl(
-                      `Hello ${COMPANY.name}, I would like to contact you regarding ${service.title}.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex min-h-[42px] items-center justify-center gap-2 rounded-sm bg-[#F5F6F8] px-4 text-sm font-semibold text-[#062858] hover:bg-[#16A34A] hover:text-white transition-colors"
-                  >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                    <span>Contact Us</span>
-                  </a>
+                  <div className="mt-5 grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => onOpenService(service.id)}
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-sm bg-[#062858] px-3 text-sm font-semibold text-white hover:bg-[#0B408F] transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>View Photos</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                    <a
+                      href={getWhatsAppUrl(
+                        `Hello ${COMPANY.name}, I would like to contact you regarding ${service.title}.`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[42px] items-center justify-center gap-1.5 rounded-sm bg-[#F5F6F8] px-3 text-sm font-semibold text-[#062858] hover:bg-[#16A34A] hover:text-white transition-colors whitespace-nowrap"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Contact Us</span>
+                    </a>
+                  </div>
                 </div>
               </article>
             ))}

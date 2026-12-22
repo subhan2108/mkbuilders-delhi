@@ -51,7 +51,7 @@ export function GallerySection() {
             </h2>
             <p className="mt-3 text-base leading-relaxed text-[#4B5563]">
               Explore construction and renovation categories across residential,
-              commercial, indoor, outdoor, and warehouse work.
+              commercial, outdoor, and factory work.
             </p>
           </div>
 
